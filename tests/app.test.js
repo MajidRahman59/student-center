@@ -138,7 +138,7 @@ describe("UH Student Center Room Booking API & Pages", () => {
     assert.equal(res.status, 201);
     const created = await res.json();
     assert.equal(created.date, "2026-10-01");
-    assert.equal(created.bookedBy, "");
+    assert.equal(created.bookedBy, undefined);
   });
 
   test("POST, PUT, conflict detection, and DELETE lifecycle", async () => {
@@ -226,7 +226,7 @@ describe("UH Student Center Room Booking API & Pages", () => {
       }),
     });
     assert.equal(clearBookedBy.status, 200);
-    assert.equal((await clearBookedBy.json()).bookedBy, "");
+    assert.equal((await clearBookedBy.json()).bookedBy, undefined);
 
     // Update b1 into b2's slot -> 409
     const updateConflict = await fetch(`${baseUrl}/api/bookings/${b1.id}`, {

@@ -112,7 +112,16 @@ router.post("/", (req, res) => {
     id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
   }
 
-  const newBooking = { id, ...result.data };
+  const newBooking = {
+    id,
+    roomId: result.data.roomId,
+    clubName: result.data.clubName,
+    date: result.data.date,
+    startTime: result.data.startTime,
+    endTime: result.data.endTime,
+    purpose: result.data.purpose,
+    ...(result.data.bookedBy ? { bookedBy: result.data.bookedBy } : {}),
+  };
   bookings.push(newBooking);
   writeData("bookings.json", bookings);
 
@@ -138,12 +147,19 @@ router.put("/:id", (req, res) => {
     typeof req.body === "object" &&
     Object.prototype.hasOwnProperty.call(req.body, "bookedBy");
 
+  const finalBookedBy = hasBookedByField
+    ? result.data.bookedBy
+    : bookings[index].bookedBy || "";
+
   const updatedBooking = {
     id: bookings[index].id,
-    ...result.data,
-    bookedBy: hasBookedByField
-      ? result.data.bookedBy
-      : bookings[index].bookedBy || "",
+    roomId: result.data.roomId,
+    clubName: result.data.clubName,
+    date: result.data.date,
+    startTime: result.data.startTime,
+    endTime: result.data.endTime,
+    purpose: result.data.purpose,
+    ...(finalBookedBy ? { bookedBy: finalBookedBy } : {}),
   };
 
   bookings[index] = updatedBooking;

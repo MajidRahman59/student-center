@@ -283,6 +283,7 @@ button:disabled {
 
 .booking-actions {
   display: flex;
+  flex-direction: row-reverse;
   gap: 8px;
   flex-shrink: 0;
 }

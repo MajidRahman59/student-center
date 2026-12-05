@@ -14,7 +14,7 @@ async function populateRoomSelect() {
     for (const room of rooms) {
       const option = document.createElement("option");
       option.value = room.id;
-      option.textContent = `${room.name} (Capacity: ${room.capacity})`;
+      option.textContent = room.name;
       if (preselectedId && room.id === preselectedId) {
         option.selected = true;
       }

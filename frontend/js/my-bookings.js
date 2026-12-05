@@ -76,12 +76,12 @@ async function renderBookings() {
               ${purposeLine}
             </div>
             <div class="booking-actions">
-              <button type="button" class="btn-secondary edit-btn" data-id="${escapeHtml(
-                booking.id
-              )}">Edit</button>
               <button type="button" class="btn-danger cancel-btn" data-id="${escapeHtml(
                 booking.id
               )}">Cancel</button>
+              <button type="button" class="btn-secondary edit-btn" data-edit-id="${escapeHtml(
+                booking.id
+              )}">Edit</button>
             </div>
           </div>
         `;
@@ -89,7 +89,7 @@ async function renderBookings() {
       .join("");
 
     container.querySelectorAll(".edit-btn").forEach((button) => {
-      button.addEventListener("click", () => openEditForm(button.dataset.id));
+      button.addEventListener("click", () => openEditForm(button.dataset.editId));
     });
 
     container.querySelectorAll(".cancel-btn").forEach((button) => {
